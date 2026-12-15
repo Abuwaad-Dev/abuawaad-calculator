@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>༺ الحَـاسِـبَـةُ الـذَّكِـيَّـة ༻ — By Abuawaad Supported</title>
+  <!-- Google Fonts: Arabic Calligraphic + Crisp Monospace/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Strict Sharp Square & Rectangular Geometry (0px - 2px) & Royal Black-Gold Palette */
+    :root {
+      --bg-obsidian: #070709;
+      --card-surface: #0f0f13;
+      --panel-dark: #14141a;
+      --input-bg: #09090c;
+      --gold-light: #fde68a;
+      --gold-primary: #d4af37;
+      --gold-deep: #b45309;
+      --gold-border: rgba(212, 175, 55, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 1px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #f8fafc;
+      margin: 0;
+      padding: 12px 8px 30px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Calligraphic Arabic Ornamental Title */
+    .ornamental-title {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 35%, #d4af37 70%, #92400e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.28));
+      line-height: 1.45;
+    }
+
+    .arabic-ui {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .tabular-nums {
+      font-family: 'JetBrains Mono', 'Inter', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide default browser number spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Main Sharp Rectangular Calculator Frame */
+    .luxury-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--card-surface);
+      border: 1px solid var(--gold-primary);
+      border-radius: 2px;
+      box-shadow:
+        0 24px 50px -12px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(212, 175, 55, 0.12),
+        inset 0 0 0 1px rgba(253, 230, 138, 0.12);
+      padding: 14px 11px 15px;
+    }
+
+    /* Gold Corner Brackets */
+    .corner-bracket {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: #fde68a;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .corner-tl { top: -1px; left: -1px; border-top: 2px solid #fde68a; border-left: 2px solid #fde68a; }
+    .corner-tr { top: -1px; right: -1px; border-top: 2px solid #fde68a; border-right: 2px solid #fde68a; }
+    .corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid #fde68a; border-left: 2px solid #fde68a; }
+    .corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid #fde68a; border-right: 2px solid #fde68a; }
+
+    /* Header Royal Plate */
+    .royal-header {
+      background: linear-gradient(180deg, #16140f 0%, #0b0b0e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 2px;
+      padding: 12px 10px 10px;
+      position: relative;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, #fde68a, #d4af37, transparent);
+    }
+
+    /* Sharp Rectangular Inputs */
+    .gold-input {
+      background-color: var(--input-bg);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 1px;
+      color: #fde68a;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gold-input:focus {
+      outline: none;
+      border-color: #fde68a;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+    }
+
+    .gold-input::placeholder {
+      color: #52525b;
+    }
+
+    /* Rectangular Category Tabs */
+    .tab-rect {
+      border-radius: 0px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.15s ease;
+    }
+
+    .tab-rect-active {
+      background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #b45309 100%);
+      color: #070709;
+      border-color: #fde68a;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
+    }
+
+    .tab-rect-inactive {
+      background-color: #15151c;
+      color: #d4af37;
+    }
+
+    .tab-rect-inactive:hover {
+      background-color: #1e1c16;
+      color: #fde68a;
+    }
+
+    /* Sharp Rectangular Reset Buttons */
+    .btn-rect-reset-qty {
+      background-color: #240c10;
+      border: 1px solid #ef4444;
+      border-radius: 2px;
+      color: #fca5a5;
+      transition: all 0.15s ease;
+    }
+    .btn-rect-reset-qty:hover {
+      background-color: #7f1d1d;
+      color: #ffffff;
+    }
+    .btn-rect-reset-qty:active {
+      transform: translateY(1px);
+    }
+
+    .btn-rect-reset-rate {
+      background-color: #181611;
+      border: 1px solid #d4af37;
+      border-radius: 2px;
+      color: #fde68a;
+      transition: all 0.15s ease;
+    }
+    .btn-rect-reset-rate:hover {
+      background-color: #2c2514;
+      color: #ffffff;
+    }
+    .btn-rect-reset-rate:active {
+      transform: translateY(1px);
+    }
+
+    /* Sharp Rectangular Gold Print Button */
+    .btn-rect-print {
+      background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #b45309 100%);
+      border: 1px solid #fef08a;
+      border-radius: 2px;
+      color: #070709;
+      box-shadow: 0 6px 20px -4px rgba(212, 175, 55, 0.45);
+      transition: all 0.15s ease;
+    }
+    .btn-rect-print:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 24px -3px rgba(212, 175, 55, 0.6);
+    }
+    .btn-rect-print:active {
+      transform: translateY(1px);
+    }
+
+    /* Sharp Grid Calculation Table */
+    .gold-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 1px;
+    }
+
+    .gold-table th {
+      background-color: #1b170d;
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 8.5px 2px;
+      text-align: center;
+      border-bottom: 1px solid #d4af37;
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gold-table th:first-child {
+      text-align: left;
+      padding-left: 7px;
+    }
+
+    .gold-table th:last-child {
+      border-right: none;
+    }
+
+    .gold-table td {
+      padding: 6px 2px;
+      font-size: 11.5px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      border-right: 1px solid rgba(212, 175, 55, 0.14);
+      vertical-align: middle;
+      text-align: center;
+      color: #e4e4e7;
+    }
+
+    .gold-table td:first-child {
+      text-align: left;
+      padding-left: 7px;
+      font-weight: 700;
+      color: #f4f4f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gold-table td:last-child {
+      border-right: none;
+    }
+
+    .gold-table tbody tr:nth-child(odd) {
+      background-color: #0d0d11;
+    }
+
+    .gold-table tbody tr:nth-child(even) {
+      background-color: #121217;
+    }
+
+    /* Active Highlighted Row when Qty > 0 and Rate > 0 */
+    .gold-table tbody tr.row-gold-active {
+      background-color: #1f1a0e !important;
+    }
+
+    /* Square Stepper Controls (- / +) */
+    .square-stepper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .sq-btn {
+      width: 22px;
+      height: 24px;
+      border-radius: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+      transition: all 0.1s ease;
+    }
+
+    .sq-btn:active {
+      transform: scale(0.93);
+    }
+
+    .sq-minus {
+      background-color: #280d11;
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+    .sq-minus:hover {
+      background-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .sq-plus {
+      background: linear-gradient(135deg, #fde68a, #d4af37);
+      border: 1px solid #fef08a;
+      color: #070709;
+    }
+    .sq-plus:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Summary Rectangular Bars */
+    .old-invoice-rect {
+      background-color: #14130f;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 2px;
+    }
+
+    .total-invoice-rect {
+      background: linear-gradient(135deg, #1d180c 0%, #12100a 100%);
+      border: 1px solid #d4af37;
+      border-radius: 2px;
+      box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Custom Footer Plate */
+    .footer-plate {
+      background-color: #09090c;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 2px;
+    }
+
+    /* Floating Sharp Toast Notification */
+    #toastNotification {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background-color: #14120c;
+      color: #fde68a;
+      border: 1px solid #d4af37;
+      border-radius: 2px;
+      padding: 9px 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    #toastNotification.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Clean Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .luxury-frame {
+        max-width: 100% !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+      }
+      .royal-header, .old-invoice-rect, .total-invoice-rect, .footer-plate {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      .ornamental-title {
+        background: none !important;
+        -webkit-text-fill-color: #000000 !important;
+        color: #000000 !important;
+        filter: none !important;
+      }
+      .gold-table th {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      .gold-table td, .gold-table tbody tr {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      .gold-input {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      #totalInvoiceDisplay, .footer-plate span {
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Compact Mobile Fit (360px+) */
+    @media (max-width: 390px) {
+      .luxury-frame {
+        padding: 10px 7px 13px;
+      }
+      .gold-table th {
+        font-size: 9.5px;
+        padding: 7px 1px;
+      }
+      .gold-table td {
+        font-size: 10.5px;
+        padding: 5px 1px;
+      }
+      .gold-table td:first-child,
+      .gold-table th:first-child {
+        padding-left: 4px;
+      }
+      .sq-btn {
+        width: 19px;
+        height: 22px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Black & Gold Sharp Rectangular Calculator -->
+  <main class="luxury-frame">
+    <!-- Ornamental Gold Corner Brackets -->
+    <span class="corner-bracket corner-tl"></span>
+    <span class="corner-bracket corner-tr"></span>
+    <span class="corner-bracket corner-bl"></span>
+    <span class="corner-bracket corner-br"></span>
+
+    <!-- 1. Calligraphic Arabic Header -->
+    <header class="royal-header text-center mb-3">
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="w-8 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]"></span>
+        <span class="text-[#d4af37] text-[10px] tracking-[0.25em] uppercase font-bold">◆ ROYAL EDITION ◆</span>
+        <span class="w-8 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]"></span>
+      </div>
+
+      <h1 dir="rtl" class="ornamental-title text-[27px] sm:text-[32px] font-bold tracking-wide select-none">
+        ༺ الحَـاسِـبَـةُ الـذَّكِـيَّـة ༻
+      </h1>
+
+      <div class="gold-divider mt-1.5"></div>
+    </header>
+
+    <!-- 2. Sharp Rectangular Category Tabs -->
+    <nav class="grid grid-cols-4 gap-1 mb-3" aria-label="Product Categories">
+      <button
+        id="tab-btn-pubg"
+        type="button"
+        onclick="switchCategoryTab('pubg')"
+        class="tab-rect tab-rect-active py-2 px-1 font-extrabold text-[11px] sm:text-[12px] uppercase tracking-wider cursor-pointer truncate"
+      >
+        PUBG
+      </button>
+
+      <button
+        id="tab-btn-itunes"
+        type="button"
+        onclick="switchCategoryTab('itunes')"
+        class="tab-rect tab-rect-inactive py-2 px-1 font-extrabold text-[10.5px] sm:text-[11.5px] uppercase tracking-wide cursor-pointer truncate"
+      >
+        iTunes Cards
+      </button>
+
+      <button
+        id="tab-btn-freefire"
+        type="button"
+        onclick="switchCategoryTab('freefire')"
+        class="tab-rect tab-rect-inactive py-2 px-1 font-extrabold text-[11px] sm:text-[12px] uppercase tracking-wider cursor-pointer truncate"
+      >
+        Free Fire
+      </button>
+
+      <button
+        id="tab-btn-razergold"
+        type="button"
+        onclick="switchCategoryTab('razergold')"
+        class="tab-rect tab-rect-inactive py-2 px-1 font-extrabold text-[11px] sm:text-[12px] uppercase tracking-wider cursor-pointer truncate"
+      >
+        Razer Gold
+      </button>
+    </nav>
+
+    <!-- 3. Global Rate & Discount Rectangular Panel -->
+    <section class="bg-[#14141a] border border-[#d4af37]/40 px-2.5 sm:px-3.5 py-2.5 mb-2.5 flex items-center justify-between gap-2">
+      <!-- Global Rate (%) -->
+      <div class="flex items-center gap-1.5">
+        <label for="globalRateInput" class="text-[11.5px] sm:text-[12.5px] font-bold text-[#fde68a] whitespace-nowrap">
+          Global Rate (%):
+        </label>
+        <input
+          id="globalRateInput"
+          type="number"
+          inputmode="decimal"
+          step="any"
+          min="0"
+          placeholder="0"
+          oninput="onGlobalRateInput(this.value)"
+          class="gold-input tabular-nums w-[56px] sm:w-[66px] h-[30px] text-center text-[13px] font-bold"
+        />
+      </div>
+
+      <!-- Discount (%) -->
+      <div class="flex items-center gap-1">
+        <label for="discountInput" class="text-[11.5px] sm:text-[12.5px] font-bold text-[#d4af37] whitespace-nowrap">
+          Discount:
+        </label>
+        <input
+          id="discountInput"
+          type="number"
+          inputmode="decimal"
+          step="any"
+          min="0"
+          max="100"
+          placeholder="0"
+          oninput="onDiscountInput(this.value)"
+          class="gold-input tabular-nums w-[48px] sm:w-[58px] h-[30px] text-center text-[13px] font-bold"
+        />
+        <span class="text-[13px] font-extrabold text-[#fde68a]">%</span>
+      </div>
+    </section>
+
+    <!-- Sharp Rectangular Reset Buttons -->
+    <section class="grid grid-cols-2 gap-2 mb-3 no-print">
+      <button
+        type="button"
+        onclick="resetQuantities()"
+        class="btn-rect-reset-qty py-2 px-3 font-extrabold text-[12px] sm:text-[13px] uppercase tracking-wider cursor-pointer flex items-center justify-center gap-1.5"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        <span>Reset Qty</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="resetRates()"
+        class="btn-rect-reset-rate py-2 px-3 font-extrabold text-[12px] sm:text-[13px] uppercase tracking-wider cursor-pointer flex items-center justify-center gap-1.5"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Reset Rate</span>
+      </button>
+    </section>
+
+    <!-- 4. Product Calculation Grid Table -->
+    <section class="mb-3">
+      <table class="gold-table" aria-label="Percentage and Invoice Table">
+        <thead>
+          <tr>
+            <th style="width: 27%;">Category</th>
+            <th style="width: 12%;">Official</th>
+            <th style="width: 23%;">Qty</th>
+            <th style="width: 12%;">Price</th>
+            <th style="width: 12%;">Total</th>
+            <th style="width: 14%;">Rate</th>
+          </tr>
+        </thead>
+        <tbody id="calculatorTableBody">
+          <!-- Rows populated dynamically via JavaScript -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Invoice Totals & Summary Rectangular Bars -->
+    <section class="space-y-2 mb-3">
+      <!-- Dynamic Discount Breakdown Line -->
+      <div id="discountInfoBar" class="hidden bg-[#17150f] border border-[#d4af37]/40 px-3 py-1.5 flex items-center justify-between text-[11.5px] sm:text-[12px] font-semibold text-[#e4e4e7] tabular-nums">
+        <span>Subtotal: <strong id="itemsSubtotalText" class="text-[#fde68a]">$0.00</strong></span>
+        <span>Discount (<span id="discountPctText">0</span>%): <strong id="discountSavedText" class="text-[#f87171]">-$0.00</strong></span>
+      </div>
+
+      <!-- Old Invoice Rectangular Row -->
+      <div class="old-invoice-rect px-3.5 py-2 flex items-center justify-between">
+        <label for="oldInvoiceInput" class="text-[13px] sm:text-[14px] font-bold text-[#d4af37] uppercase tracking-wide">
+          Old Invoice
+        </label>
+        <span class="text-[14px] font-extrabold text-[#fde68a]">=</span>
+        <input
+          id="oldInvoiceInput"
+          type="number"
+          inputmode="decimal"
+          step="0.01"
+          placeholder="0.00"
+          oninput="onOldInvoiceInput(this.value)"
+          class="gold-input tabular-nums w-[94px] sm:w-[108px] h-[30px] px-2 text-right text-[13.5px] font-bold"
+        />
+      </div>
+
+      <!-- Total Invoice Highlight Rectangular Bar -->
+      <div class="total-invoice-rect px-3.5 py-2.5 flex items-center justify-between">
+        <span class="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#fde68a] uppercase tracking-wider">
+          Total Invoice
+        </span>
+        <span class="text-[15px] font-extrabold text-[#d4af37]">=</span>
+        <span id="totalInvoiceDisplay" class="tabular-nums text-[18px] sm:text-[20px] font-extrabold text-[#fde68a] tracking-tight drop-shadow-[0_0_8px_rgba(212,175,55,0.45)]">
+          $0.00
+        </span>
+      </div>
+    </section>
+
+    <!-- 5b. Single Full-Width Rectangular Print Button (Screenshot & Share Removed) -->
+    <section class="mb-3 no-print">
+      <button
+        type="button"
+        onclick="printCalculator()"
+        class="btn-rect-print w-full py-2.5 px-4 font-extrabold text-[13px] sm:text-[14px] uppercase tracking-widest cursor-pointer flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>Print Invoice</span>
+      </button>
+    </section>
+
+    <!-- 6. Royal Black & Gold Signature Footer Plate -->
+    <footer class="footer-plate py-3 px-4 text-center">
+      <div class="inline-flex items-center justify-center gap-2">
+        <span class="text-[#d4af37] text-xs">❖</span>
+        <span class="font-extrabold text-[13px] sm:text-[14.5px] tracking-[0.12em] uppercase bg-gradient-to-r from-[#fde68a] via-[#d4af37] to-[#fde68a] bg-clip-text text-transparent">
+          By Abuawaad Supported
+        </span>
+        <span class="text-[#d4af37] text-xs">❖</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastNotification" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * Product Tiers for All Four Categories
+     */
+    const PRODUCT_CATEGORIES = {
+      pubg: {
+        label: 'PUBG',
+        items: [
+          { name: 'Pubg 60 UC', official: 1 },
+          { name: 'Pubg 325 UC', official: 5 },
+          { name: 'Pubg 660 UC', official: 10 },
+          { name: 'Pubg 1800 UC', official: 25 },
+          { name: 'Pubg 3850 UC', official: 50 },
+          { name: 'Pubg 8100 UC', official: 100 }
+        ]
+      },
+      itunes: {
+        label: 'iTunes Cards',
+        items: [
+          { name: 'iTunes $2', official: 2 },
+          { name: 'iTunes $5', official: 5 },
+          { name: 'iTunes $10', official: 10 },
+          { name: 'iTunes $15', official: 15 },
+          { name: 'iTunes $25', official: 25 },
+          { name: 'iTunes $50', official: 50 },
+          { name: 'iTunes $100', official: 100 }
+        ]
+      },
+      freefire: {
+        label: 'Free Fire',
+        items: [
+          { name: 'FF 100 Diamonds', official: 1 },
+          { name: 'FF 310 Diamonds', official: 3 },
+          { name: 'FF 520 Diamonds', official: 5 },
+          { name: 'FF 1060 Diamonds', official: 10 },
+          { name: 'FF 2180 Diamonds', official: 20 },
+          { name: 'FF 5600 Diamonds', official: 50 }
+        ]
+      },
+      razergold: {
+        label: 'Razer Gold',
+        items: [
+          { name: 'Razer Gold $5', official: 5 },
+          { name: 'Razer Gold $10', official: 10 },
+          { name: 'Razer Gold $20', official: 20 },
+          { name: 'Razer Gold $50', official: 50 },
+          { name: 'Razer Gold $100', official: 100 }
+        ]
+      }
+    };
+
+    /**
+     * Independent State per Category Tab
+     */
+    const state = {
+      activeTab: 'pubg',
+      tabs: {}
+    };
+
+    Object.keys(PRODUCT_CATEGORIES).forEach(key => {
+      state.tabs[key] = {
+        globalRate: '',
+        discount: '',
+        oldInvoice: '',
+        rows: PRODUCT_CATEGORIES[key].items.map(item => ({
+          name: item.name,
+          official: item.official,
+          qty: '',
+          rate: ''
+        }))
+      };
+    });
+
+    /**
+     * Safe numeric parser
+     */
+    function parseNum(value) {
+      const n = parseFloat(value);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    /**
+     * Floating status toast
+     */
+    let toastTimeout = null;
+    function showToast(text) {
+      const el = document.getElementById('toastNotification');
+      el.textContent = text;
+      el.classList.add('visible');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('visible');
+      }, 2400);
+    }
+
+    /**
+     * Switch active category tab and restore its independent values
+     */
+    function switchCategoryTab(tabKey) {
+      if (!PRODUCT_CATEGORIES[tabKey] || state.activeTab === tabKey) return;
+      state.activeTab = tabKey;
+
+      Object.keys(PRODUCT_CATEGORIES).forEach(key => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        if (!btn) return;
+        if (key === tabKey) {
+          btn.classList.add('tab-rect-active');
+          btn.classList.remove('tab-rect-inactive');
+        } else {
+          btn.classList.remove('tab-rect-active');
+          btn.classList.add('tab-rect-inactive');
+        }
+      });
+
+      const tabData = state.tabs[tabKey];
+      document.getElementById('globalRateInput').value = tabData.globalRate;
+      document.getElementById('discountInput').value = tabData.discount;
+      document.getElementById('oldInvoiceInput').value = tabData.oldInvoice;
+
+      renderTableRows();
+      recalculateInvoice();
+    }
+
+    /**
+     * Render all table rows for active category
+     */
+    function renderTableRows() {
+      const tbody = document.getElementById('calculatorTableBody');
+      const tabData = state.tabs[state.activeTab];
+
+      tbody.innerHTML = tabData.rows.map((row, index) => {
+        const effectiveRate = row.rate !== '' ? parseNum(row.rate) : parseNum(tabData.globalRate);
+        const isHighlighted = parseNum(row.qty) > 0 && effectiveRate > 0;
+        const activeRowClass = isHighlighted ? 'row-gold-active' : '';
+
+        return `
+          <tr id="calc-row-${index}" class="${activeRowClass}">
+            <td title="${row.name}">${row.name}</td>
+            <td class="tabular-nums font-bold text-[#d4af37]">$${row.official}</td>
+            <td>
+              <div class="square-stepper">
+                <button
+                  type="button"
+                  aria-label="Decrease quantity for ${row.name}"
+                  onclick="adjustRowQty(${index}, -1)"
+                  class="sq-btn sq-minus"
+                >−</button>
+                <input
+                  id="row-qty-${index}"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  value="${row.qty}"
+                  oninput="onRowQtyInput(${index}, this.value)"
+                  class="gold-input tabular-nums w-[28px] sm:w-[34px] h-[24px] text-center text-[11.5px] sm:text-[12px] font-bold"
+                />
+                <button
+                  type="button"
+                  aria-label="Increase quantity for ${row.name}"
+                  onclick="adjustRowQty(${index}, 1)"
+                  class="sq-btn sq-plus"
+                >+</button>
+              </div>
+            </td>
+            <td id="row-price-${index}" class="tabular-nums font-semibold text-[#fde68a] whitespace-nowrap">$0.00</td>
+            <td id="row-total-${index}" class="tabular-nums font-bold text-[#ffffff] whitespace-nowrap">0.00</td>
+            <td>
+              <div class="inline-flex items-center justify-center gap-0.5">
+                <input
+                  id="row-rate-${index}"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="${row.rate}"
+                  placeholder="${tabData.globalRate || '0'}"
+                  oninput="onRowRateInput(${index}, this.value)"
+                  class="gold-input tabular-nums w-[31px] sm:w-[38px] h-[24px] text-center text-[11px] sm:text-[11.5px] font-bold"
+                />
+                <span class="text-[10.5px] font-bold text-[#d4af37]">%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Global Rate (%) Handler
+     */
+    function onGlobalRateInput(value) {
+      const tabData = state.tabs[state.activeTab];
+      tabData.globalRate = value;
+
+      tabData.rows.forEach((row, idx) => {
+        row.rate = value;
+        const inputEl = document.getElementById(`row-rate-${idx}`);
+        if (inputEl) {
+          inputEl.value = value;
+          inputEl.placeholder = value || '0';
+        }
+      });
+
+      recalculateInvoice();
+    }
+
+    /**
+     * Discount (%) Handler
+     */
+    function onDiscountInput(value) {
+      state.tabs[state.activeTab].discount = value;
+      recalculateInvoice();
+    }
+
+    /**
+     * Old Invoice Handler
+     */
+    function onOldInvoiceInput(value) {
+      state.tabs[state.activeTab].oldInvoice = value;
+      recalculateInvoice();
+    }
+
+    /**
+     * Adjust Row Quantity (- / +)
+     */
+    function adjustRowQty(index, delta) {
+      const tabData = state.tabs[state.activeTab];
+      const current = Math.max(0, Math.floor(parseNum(tabData.rows[index].qty)));
+      const next = Math.max(0, current + delta);
+      const nextStr = next === 0 ? '' : String(next);
+
+      tabData.rows[index].qty = nextStr;
+      const inputEl = document.getElementById(`row-qty-${index}`);
+      if (inputEl) inputEl.value = nextStr;
+
+      recalculateInvoice();
+    }
+
+    /**
+     * Direct Row Quantity Input
+     */
+    function onRowQtyInput(index, value) {
+      const tabData = state.tabs[state.activeTab];
+      if (value === '' || parseNum(value) < 0) {
+        tabData.rows[index].qty = value === '' ? '' : '0';
+      } else {
+        tabData.rows[index].qty = value;
+      }
+      recalculateInvoice();
+    }
+
+    /**
+     * Individual Row Rate (%) Input
+     */
+    function onRowRateInput(index, value) {
+      state.tabs[state.activeTab].rows[index].rate = value;
+      recalculateInvoice();
+    }
+
+    /**
+     * Reset Qty Button
+     */
+    function resetQuantities() {
+      const tabData = state.tabs[state.activeTab];
+      tabData.rows.forEach((row, idx) => {
+        row.qty = '';
+        const inputEl = document.getElementById(`row-qty-${idx}`);
+        if (inputEl) inputEl.value = '';
+      });
+      recalculateInvoice();
+      showToast('Quantities Cleared');
+    }
+
+    /**
+     * Reset Rate Button
+     */
+    function resetRates() {
+      const tabData = state.tabs[state.activeTab];
+      tabData.globalRate = '';
+      document.getElementById('globalRateInput').value = '';
+
+      tabData.rows.forEach((row, idx) => {
+        row.rate = '';
+        const inputEl = document.getElementById(`row-rate-${idx}`);
+        if (inputEl) {
+          inputEl.value = '';
+          inputEl.placeholder = '0';
+        }
+      });
+
+      recalculateInvoice();
+      showToast('Rates Cleared');
+    }
+
+    /**
+     * Exact Percentage & Invoice Calculation Engine:
+     * - Unit Price = Official * (Effective Rate / 100)
+     * - Row Total  = Official * (Effective Rate / 100) * Qty
+     * - Total Invoice = (Sum of Row Totals * (1 - Discount / 100)) + Old Invoice
+     */
+    function recalculateInvoice() {
+      const tabData = state.tabs[state.activeTab];
+      let itemsSubtotal = 0;
+
+      tabData.rows.forEach((row, idx) => {
+        const official = row.official;
+        const effectiveRate = row.rate !== '' ? parseNum(row.rate) : parseNum(tabData.globalRate);
+        const qty = parseNum(row.qty);
+
+        const unitPrice = official * (effectiveRate / 100);
+        const rowTotal = official * (effectiveRate / 100) * qty;
+
+        itemsSubtotal += rowTotal;
+
+        const priceCell = document.getElementById(`row-price-${idx}`);
+        const totalCell = document.getElementById(`row-total-${idx}`);
+        const trEl = document.getElementById(`calc-row-${idx}`);
+
+        if (priceCell) priceCell.textContent = `$${unitPrice.toFixed(2)}`;
+        if (totalCell) totalCell.textContent = rowTotal.toFixed(2);
+        if (trEl) {
+          if (qty > 0 && effectiveRate > 0) {
+            trEl.classList.add('row-gold-active');
+          } else {
+            trEl.classList.remove('row-gold-active');
+          }
+        }
+      });
+
+      const discountPercent = parseNum(tabData.discount);
+      const discountedSubtotal = itemsSubtotal * (1 - (discountPercent / 100));
+      const discountSaved = itemsSubtotal - discountedSubtotal;
+      const oldInvoiceAmount = parseNum(tabData.oldInvoice);
+      const totalInvoice = discountedSubtotal + oldInvoiceAmount;
+
+      const discountBar = document.getElementById('discountInfoBar');
+      if (discountPercent > 0 && itemsSubtotal > 0) {
+        discountBar.classList.remove('hidden');
+        document.getElementById('itemsSubtotalText').textContent = `$${itemsSubtotal.toFixed(2)}`;
+        document.getElementById('discountPctText').textContent = discountPercent;
+        document.getElementById('discountSavedText').textContent = `-$${discountSaved.toFixed(2)}`;
+      } else {
+        discountBar.classList.add('hidden');
+      }
+
+      const formattedTotal = totalInvoice < 0
+        ? `-$${Math.abs(totalInvoice).toFixed(2)}`
+        : `$${totalInvoice.toFixed(2)}`;
+
+      document.getElementById('totalInvoiceDisplay').textContent = formattedTotal;
+    }
+
+    /**
+     * Print Invoice Handler
+     */
+    function printCalculator() {
+      window.print();
+    }
+
+    // Initialize table and totals on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTableRows();
+      recalculateInvoice();
+    });
+  </script>
+</body>
+</html>
