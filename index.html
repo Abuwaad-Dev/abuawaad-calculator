@@ -9,76 +9,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="الحاسبة الذكية" />
 
-  <!-- تضمين الأيقونات وملف manifest.json تلقائياً داخل الصفحة -->
-  <script>
-    (function setupEmbeddedPWA() {
-      function createIconDataURL(size) {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-
-        // خلفية سوداء فاخرة
-        const bg = ctx.createLinearGradient(0, 0, size, size);
-        bg.addColorStop(0, '#1a150a');
-        bg.addColorStop(1, '#090909');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, size, size);
-
-        // إطار ذهبي مزدوج
-        ctx.strokeStyle = '#d4af37';
-        ctx.lineWidth = Math.max(4, size * 0.035);
-        const pad = size * 0.07;
-        ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
-
-        // نص الأيقونة باللون الذهبي
-        ctx.fillStyle = '#f3d06b';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = 'bold ' + Math.round(size * 0.17) + 'px Tahoma, Arial, sans-serif';
-        ctx.fillText('الحاسبة', size / 2, size * 0.41);
-        ctx.fillText('الذكية', size / 2, size * 0.63);
-
-        return canvas.toDataURL('image/png');
-      }
-
-      try {
-        const icon192 = createIconDataURL(192);
-        const icon512 = createIconDataURL(512);
-
-        const appleIcon = document.createElement('link');
-        appleIcon.rel = 'apple-touch-icon';
-        appleIcon.href = icon192;
-        document.head.appendChild(appleIcon);
-
-        const baseScope = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
-        const manifestObj = {
-          name: 'الحاسبة الذكية - Royal Edition',
-          short_name: 'الحاسبة الذكية',
-          description: 'حاسبة الفواتير والنسب المئوية - By Abuawaad Supported',
-          start_url: window.location.href,
-          scope: baseScope,
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#0b0b0b',
-          theme_color: '#0d0d0d',
-          dir: 'rtl',
-          lang: 'ar',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-
-        const jsonStr = JSON.stringify(manifestObj);
-        const base64Manifest = btoa(unescape(encodeURIComponent(jsonStr)));
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = 'data:application/manifest+json;base64,' + base64Manifest;
-        document.head.appendChild(manifestLink);
-      } catch (e) {}
-    })();
-  </script>
+  <!-- ربط ملف التطبيق والأيقونة الرسمية -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
 
   <style>
     :root {
@@ -123,6 +57,20 @@
       gap: 10px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
       direction: rtl;
+    }
+
+    #pwa-install-banner .banner-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    #pwa-install-banner .banner-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-main);
+      flex-shrink: 0;
     }
 
     #pwa-install-banner .banner-text {
@@ -512,7 +460,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       z-index: 10000;
       align-items: center;
       justify-content: center;
@@ -572,8 +520,11 @@
 
   <!-- شريط تثبيت التطبيق باللون الأسود والذهبي -->
   <div id="pwa-install-banner">
-    <div class="banner-text">
-      📲 ثبّت تطبيق الحاسبة الذكية على جهازك لتسهيل الوصول إليه واستخدامه دائماً!
+    <div class="banner-info">
+      <img src="./icon-192.png" alt="الحاسبة الذكية" class="banner-icon" />
+      <div class="banner-text">
+        ثبّت تطبيق الحاسبة الذكية على جهازك لتسهيل الوصول إليه واستخدامه دائماً!
+      </div>
     </div>
     <div class="banner-actions">
       <button id="pwa-install-btn" type="button">تثبيت</button>
@@ -581,13 +532,13 @@
     </div>
   </div>
 
-  <!-- نافذة توضيح التثبيت إذا كان المتصفح قد أخفى النافذة التلقائية مؤقتاً -->
+  <!-- نافذة توضيح في حال لم يفعّل كروم النافذة التلقائية بعد -->
   <div id="manual-install-tip">
     <div class="tip-card">
       <h4>تثبيت الحاسبة الذكية</h4>
       <div>
         اضغط على قائمة متصفح كروم <b>( ⋮ )</b> في أعلى الشاشة، ثم اختر
-        <b style="color:#f6dc84;">«تثبيت التطبيق»</b> أو <b style="color:#f6dc84;">«الإضافة إلى الشاشة الرئيسية»</b>.
+        <b style="color:#f6dc84;">«تثبيت التطبيق»</b> (وليس الإضافة إلى الشاشة الرئيسية) لتثبيته كتطبيق كامل بدون علامة كروم.
       </div>
       <button type="button" onclick="document.getElementById('manual-install-tip').style.display='none'">حسناً</button>
     </div>
@@ -852,7 +803,13 @@
 
     renderTable();
 
-    // كود إظهار شريط ونافذة تثبيت التطبيق في كروم
+    // تسجيل Service Worker الحقيقي لتفعيل التثبيت الكامل بدون علامة كروم
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
     let deferredPrompt = null;
     const installBanner = document.getElementById('pwa-install-banner');
     const installBtn = document.getElementById('pwa-install-btn');
@@ -867,12 +824,11 @@
       }
     });
 
-    // إظهار الشريط تلقائياً عند فتح الموقع في المتصفح حتى لو سبق إغلاق نافذة كروم سابقاً
     window.addEventListener('load', () => {
       if (!isStandalone) {
         setTimeout(() => {
           installBanner.style.display = 'flex';
-        }, 600);
+        }, 700);
       }
     });
 
